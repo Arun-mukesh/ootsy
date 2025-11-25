@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mindful Holt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f5fafd;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            background: linear-gradient(90deg, #1f8dcf, #40e0d0);
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-family: 'Poppins', sans-serif;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: white;
+            text-align: left;
+            display: flex; /* New: Use flexbox for image-text alignment */
+            align-items: center;
+        }
+        /* New: Styling for the circular image in the title */
+        header h1 img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            position: relative;
+            margin-left: 30px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dropdown Styles */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            text-decoration: none;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .dropdown-indicator {
+            margin-left: 5px;
+            font-size: 0.7em;
+        }
+        /* Styling for the circular image in the navbar link */
+        nav ul li a img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        /* Hero section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 10%;
+            background: #eaf9fc;
+        }
+        .hero-text {
+            max-width: 50%;
+        }
+        .hero-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #1f8dcf;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .hero-text button {
+            background: #1f8dcf;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .hero-text button:hover {
+            background: #1675aa;
+        }
+        
+        .hero video {
+            max-width: 40%;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Professionals Section */
+        .professionals-section {
+            padding: 60px 10%;
+            background: white;
+            text-align: center;
+    
+        }
+        .professionals-section h2 {
+            font-size: 2rem;
+            color: #1f8dcf;
+            margin-bottom: 40px;
+        }
+        .professional-cards {
+            display: flex;
+            justify-content: space-around;
+            /* flex-wrap: wrap; */
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .professional-card {
+            background: #f0faff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 28%;
+            min-width: 250px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .professional-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .professional-card h3 {
+            margin-bottom: 15px;
+            color: #1675aa;
+            font-size: 1.4rem;
+        }
+        .professional-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Articles Section */
+        .articles-section {
+            padding: 60px 10%;
+            background: #eaf9fc;
+            text-align: center;
+        }
+        .articles-section h2 {
+            color: #1f8dcf;
+            margin-bottom: 40px;
+            font-size: 2rem;
+        }
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .article-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: left;
+            transition: transform 0.3s;
+        }
+        .article-item:hover {
+            transform: translateY(-5px);
+        }
+        .article-item h3 {
+            margin-top: 0;
+            color: #1f8dcf;
+            font-size: 1.3rem;
+        }
+        .article-item p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .article-item a {
+            color: #40e0d0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .article-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact - kept original styling */
+        .contact {
+            padding: 60px 10%;
+            background: white;
+            text-align: center;
+        }
+        .contact h2 {
+            color: #1f8dcf;
+            margin-bottom: 20px;
+        }
+        .contact form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .contact input, .contact textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+        .contact button {
+            background: #1f8dcf;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .contact button:hover {
+            background: #1675aa;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f8dcf;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .professional-card {
+                width: 45%;
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            nav ul {
+                flex-direction: column;
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 5px 0;
+            }
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: transparent;
+                min-width: auto;
+            }
+            .dropdown-content a {
+                padding-left: 30px;
+                color: white;
+            }
+            .dropdown-content a:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text, .hero video {
+                max-width: 100%;
+            }
+            .hero-text {
+                margin-bottom: 30px;
+            }
+            .professional-card {
+                width: 90%;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* Landing content */
+    #landing-content {
+      /* padding: 40px; */
+      transition: filter 0.4s ease;
+    }
+    .blurred {
+      filter: blur(6px);
+    }
+
+    /* Circle button */
+    #chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 1002;
+      background: #000;
+      transition: transform 0.4s ease;
+    }
+    #chat-toggle video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* Move circle out of view */
+    #chat-toggle.hide {
+      transform: translateX(-150%);
+    }
+
+    /* Chat panel */
+    #chat-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: #fff;
+      transition: width 0.4s ease;
+      z-index: 1001;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    }
+    #chat-panel.open {
+      width: 40%;
+    }
+
+    /* Overlay for closing */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      display: none;
+      z-index: 1000;
+    }
+    #overlay.active {
+      display: block;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        .container {
+      position: relative;
+      height: 500px;   /* fixed height */
+      width: 100%;     /* full width */
+      overflow: hidden;
+    }
+
+    /* background fills the container */
+    #bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;  
+      z-index: -3;
+    }
+
+    /* thala perfectly centered */
+    #thala {
+      position: absolute;
+      top: 63%;
+      left: 48%;
+      transform: translate(-50%, -50%);
+      height: 600px;   
+      width: auto;     
+      z-index: -1;
+    }
+
+    /* cloud wrapper to position text */
+    .cloud-wrapper {
+      position: absolute;
+      height: 300px;
+      width: auto;
+      z-index: 1;
+    }
+
+    .cloud-wrapper img {
+      height: 100%;
+      width: auto;
+    }
+
+    /* clickable text on cloud */
+    .cloud-wrapper a {
+      position: absolute;
+      top: 50%;  /* center vertically */
+      left: 50%; /* center horizontally */
+      transform: translate(-50%, -50%);
+      color: black;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 24px; /* adjust size */
+      cursor: pointer;
+    }
+
+    /* left side clouds */
+    #cloud1 { top: -85px; left: 420px; }
+    #cloud2 { top: 50px; left: 270px; }
+    #cloud3 { top: 220px; left: 280px; }
+
+    /* right side clouds */
+    #cloud4 { top: -85px; right: 420px; }
+    #cloud5 { top: 50px; right: 270px; }
+    #cloud6 { top: 220px; right: 280px; }
+
+    
+    </style>
+</head>
+<body>
+    <!-- Circle Button -->
+  <div id="chat-toggle">
+    <video autoplay loop muted playsinline>
+      <source src="ootsy-welcome.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Chat Panel -->
+  <div id="chat-panel"></div>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+    <div id="landing-content">
+
+    <header>
+        <h1>
+            <img src="ootsy-welcome.gif" alt="Company Logo">
+            Mindful Holt
+        </h1>
+        <nav>
+            <ul>
+                <li class="dropdown">
+                    <a href="#">Find a Therapist <img src="ootsy-welcome.gif" alt="Therapist Icon"><span class="dropdown-indicator">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">About Us <span class="dropdown-indicator">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="#motive">Motive</a>
+                        <a href="#help">Help</a>
+                        <a href="#contact">Contact Us</a>
+                        <a href="#support">Customer Support</a>
+                    </div>
+                </li>
+                <li><a href="#articles">Articles</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h2>Your Mental Wellness Matters</h2>
+            <p>Providing accessible support, therapy, and resources to help you live a balanced and healthier life.</p>
+            <button>Get Started</button>
+        </div>
+        <video src="ootsy-welcome.mp4" autoplay loop muted playsinline></video>
+    </section>
+<section class="mindful">
+    <div class="container">
+      <img src="bg.jpg" alt="Background" id="bg">
+      
+ <!-- Clouds with clickable text -->
+<div class="cloud-wrapper" id="cloud1">
+  <img src="cloud.png" alt="Cloud">
+  <a href="stigma.html">Stigma</a>
+</div>
+<div class="cloud-wrapper" id="cloud2">
+  <img src="cloud.png" alt="Cloud">
+  <a href="trauma.html">Trauma</a>
+</div>
+<div class="cloud-wrapper" id="cloud3">
+  <img src="cloud.png" alt="Cloud">
+  <a href="social anxiety.html">Social Anxiety</a>
+</div>
+<div class="cloud-wrapper" id="cloud4">
+  <img src="cloud.png" alt="Cloud">
+  <a href="depression.html">Depression</a>
+</div>
+<div class="cloud-wrapper" id="cloud5">
+  <img src="cloud.png" alt="Cloud">
+  <a href="fears and phobias.html">Fears and Phobias</a>
+</div>
+<div class="cloud-wrapper" id="cloud6">
+  <img src="cloud.png" alt="Cloud">
+  <a href="stress.html">Stress</a>
+</div>
+
+
+      <!-- Centered Thala -->
+      <img src="thala.png" alt="Thala" id="thala">
+    </div>
+  </section>
+    <section class="professionals-section" id="professionals">
+        <h2>Find the Right Professional for You</h2>
+        <div class="professional-cards">
+            <div class="professional-card">
+                <h3>Psychiatrist</h3>
+                <p><strong>Work:</strong> Medical doctors specializing in mental health. They can diagnose mental illnesses, prescribe medication, and provide various forms of psychotherapy.</p>
+                <p><strong>Need:</strong> Ideal for complex mental health conditions, severe symptoms, or when medication management is required.</p>
+            </div>
+            <div class="professional-card">
+                <h3>Psychologist</h3>
+                <p><strong>Work:</strong> Professionals who study the mind and behavior. They provide psychotherapy (talk therapy) to help individuals cope with mental health issues, emotional challenges, and behavioral problems.</p>
+                <p><strong>Need:</strong> Suited for managing stress, anxiety, depression, grief, relationship issues, and personal growth through evidence-based therapies.</p>
+            </div>
+            <div class="professional-card">
+                <h3>Yoga Therapist</h3>
+                <p><strong>Work:</strong> Uses yoga techniques (postures, breathing, meditation) to address physical, mental, and emotional health challenges. Focuses on holistic well-being and stress reduction.</p>
+                <p><strong>Need:</strong> Beneficial for stress relief, improving mood, managing chronic pain, increasing body awareness, and as a complementary approach to mental health care.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="articles-section" id="articles">
+        <h2>Top Articles on Mental Health</h2>
+        <div class="article-list">
+            <div class="article-item">
+                <h3>Understanding and Managing Anxiety in Daily Life</h3>
+                <p>Explore common anxiety triggers and effective coping strategies to regain control and find peace in your everyday routine.</p>
+                <a href="#">Read More &rarr;</a>
+            </div>
+            <div class="article-item">
+                <h3>The Power of Mindfulness: A Guide to Present Moment Living</h3>
+                <p>Discover how practicing mindfulness can reduce stress, improve focus, and enhance your overall well-being. Simple exercises included!</p>
+                <a href="#">Read More &rarr;</a>
+            </div>
+            <div class="article-item">
+                <h3>Building Resilience: How to Bounce Back Stronger</h3>
+                <p>Learn practical tips and techniques to develop mental toughness and emotional resilience, helping you navigate life's challenges with greater strength.</p>
+                <a href="#">Read More &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Mindful Holt. All Rights Reserved.</p>
+    </footer>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const video = document.querySelector('.hero video');
+            
+            if (video) {
+                video.play().catch(error => {
+                    console.error("Video autoplay was prevented:", error);
+                });
+            }
+
+            const getStartedButton = document.querySelector('.hero-text button');
+            if (getStartedButton) {
+                getStartedButton.addEventListener('click', () => {
+                    alert('Get Started functionality goes here!');
+                });
+            }
+        });
+    </script>
+
+    <script>
+    const toggle = document.getElementById("chat-toggle");
+    const panel = document.getElementById("chat-panel");
+    const landing = document.getElementById("landing-content");
+    const overlay = document.getElementById("overlay");
+
+    // Open chat
+    toggle.addEventListener("click", () => {
+      panel.classList.add("open");
+      landing.classList.add("blurred");
+      toggle.classList.add("hide");
+      overlay.classList.add("active");
+
+      // Load chat (iframe or inline content)
+      panel.innerHTML = `<iframe src="index.html" width="100%" height="100%" frameborder="0"></iframe>`;
+    });
+
+    // Close chat when overlay clicked
+    overlay.addEventListener("click", () => {
+      panel.classList.remove("open");
+      landing.classList.remove("blurred");
+      toggle.classList.remove("hide");
+      overlay.classList.remove("active");
+      panel.innerHTML = "";
+    });
+  </script>
+
+
+<script>
+  const cards = document.querySelectorAll('.professional-card');
+
+  cards.forEach(card => {
+    card.style.cursor = 'pointer'; // pointer on hover
+    card.addEventListener('click', () => {
+      const h3Text = card.querySelector('h3').textContent.trim(); // get h3 text
+      const pageName = h3Text.replace(/\s+/g, '') + '.html'; // remove spaces + .html
+      window.location.href = pageName; // redirect
+    });
+  });
+</script>
+
+</body>
+</html>

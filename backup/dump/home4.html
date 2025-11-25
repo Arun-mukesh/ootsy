@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home Page with Sticky Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    /* Landing content */
+    #landing-content {
+      padding: 40px;
+      transition: filter 0.4s ease;
+    }
+    .blurred {
+      filter: blur(6px);
+    }
+
+    /* Circle button */
+    #chat-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 1002;
+      background: #000;
+      transition: transform 0.4s ease;
+    }
+    #chat-toggle video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #chat-toggle.hide {
+      transform: translateX(-150%);
+    }
+
+    /* Chat panel */
+    #chat-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40%;   /* keep fixed width */
+      height: 100%;
+      background: #fff;
+      z-index: 1001;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+    #chat-panel.open {
+      transform: translateX(0);
+    }
+
+    /* Overlay */
+    #overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      display: none;
+      z-index: 1000;
+    }
+    #overlay.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Circle Button -->
+  <div id="chat-toggle">
+    <video autoplay loop muted playsinline>
+      <source src="ootsy-welcome.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- Chat Panel (iframe kept loaded, not reset) -->
+  <div id="chat-panel">
+    <iframe src="index.html" width="100%" height="100%" frameborder="0"></iframe>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Landing Content -->
+  <div id="landing-content">
+    <h1>Welcome to Home Page</h1>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+      Pellentesque nec mauris sit amet lorem bibendum posuere. 
+      Sed at turpis ut nisi fermentum viverra vitae nec eros. 
+      Ut porta, lorem ac tristique pretium, orci nibh elementum odio, 
+      ac placerat nisl risus ac odio.
+    </p>
+    <p>
+      More demo text to fill the landing page content. 
+      You can scroll, and the chat circle stays fixed.
+    </p>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("chat-toggle");
+    const panel = document.getElementById("chat-panel");
+    const landing = document.getElementById("landing-content");
+    const overlay = document.getElementById("overlay");
+
+    // Open chat
+    toggle.addEventListener("click", () => {
+      panel.classList.add("open");
+      landing.classList.add("blurred");
+      toggle.classList.add("hide");
+      overlay.classList.add("active");
+    });
+
+    // Close chat when overlay clicked
+    overlay.addEventListener("click", () => {
+      panel.classList.remove("open");
+      landing.classList.remove("blurred");
+      toggle.classList.remove("hide");
+      overlay.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
+

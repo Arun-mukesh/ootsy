@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ottsy's Chat</title>
+    
+    <style>
+        /* --- Global Styles and Colors --- */
+        :root {
+            --primary-blue: #1b3c5f;
+            --accent-blue: #346888;
+            --light-blue: #D6E8F6;
+            --glass-white: rgba(255, 255, 255, 0.2);
+            --glass-white-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--light-blue);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: all 0.7s ease-in-out;
+        }
+
+        #chat-container {
+            background: var(--glass-white);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-white-border);
+            width: 600px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: all 0.7s ease-in-out;
+        }
+
+        /* --- Welcome Screen Styling --- */
+        #animation-container {
+            display: block;
+            margin-bottom: 2px;
+            transition: all 0.7s ease-in-out;
+        }
+
+        #animation-container video {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* Hide chat elements initially */
+        #chat-history, #name-input-screen, #options-screen, #age-input-screen {
+            display: none;
+        }
+
+        /* --- Chatbox State (Activated by JavaScript) --- */
+        body.chat-mode {
+            justify-content: flex-start;
+        }
+
+        body.chat-mode #chat-container {
+            width: 45vw;
+            height: 90vh;
+            padding: 20px;
+            margin:0px auto;
+        }
+
+        body.chat-mode #animation-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        body.chat-mode #animation-container video {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-blue);
+        }
+
+        body.chat-mode #chat-history {
+            display: flex;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-top: 100px;
+            padding-bottom: 20px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* --- Message Styling --- */
+        .ootsy-message-wrapper, .user-message-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .user-message-wrapper {
+            justify-content: flex-end;
+        }
+
+        .chat-bubble {
+            border-radius: 15px;
+            padding: 10px 15px;
+            max-width: 70%;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .ootsy-message {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .user-message {
+            background-color: var(--light-blue);
+        }
+
+        /* --- Input and Button Styling --- */
+        .input-screen {
+            display: none;
+        }
+
+        .active-screen {
+            display: block;
+        }
+
+        #user-input-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .main-btn, .skip-btn, .answer-btn {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            margin: 5px;
+        }
+
+        .main-btn:hover, .skip-btn:hover, .answer-btn:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .main-btn:disabled, .main-btn[disabled], .skip-btn[disabled] {
+            background-color: var(--light-blue);
+            cursor: not-allowed;
+            transform: translateY(0);
+        }
+
+        .answer-btn {
+            background-color: var(--light-blue);
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+            padding: 10px 20px;
+        }
+
+        .answer-btn:hover {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .navigation-btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .text-input-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .text-input-group input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-bottom: 2px solid var(--accent-blue);
+            background-color: transparent;
+            font-size: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <main id="chat-container">
+        
+        <div id="animation-container">
+            <video id="ootsy-animation" autoplay loop muted playsinline>
+                <source src="ootsy-welcome.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div id="chat-history">
+            </div>
+
+        <div id="user-input-area">
+            <div id="welcome-screen" class="input-screen active-screen">
+                <p>Ottsy is excited to meet you. Just answer a few quick questions to get started.</p>
+                <button id="get-started-btn" class="main-btn">Get Started</button>
+            </div>
+            
+            <div id="name-input-screen" class="input-screen">
+                <div class="text-input-group">
+                    <input type="text" id="name-input" placeholder="Type your name here">
+                    <button id="send-name-btn" class="main-btn" disabled>Send</button>
+                </div>
+            </div>
+
+            <div id="age-input-screen" class="input-screen">
+                <div class="text-input-group">
+                    <input type="number" id="age-input" placeholder="Enter your age here">
+                    <button id="send-age-btn" class="main-btn" disabled>Send</button>
+                </div>
+            </div>
+
+            <div id="options-screen" class="input-screen">
+                <div id="answers-container"></div>
+                <div class="navigation-btns">
+                    <button id="skip-btn" class="skip-btn" style="display: none;">Skip</button>
+                    <button id="continue-btn" class="main-btn" disabled>Continue</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const chatContainer = document.getElementById('chat-container');
+            const chatHistory = document.getElementById('chat-history');
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const nameInputScreen = document.getElementById('name-input-screen');
+            const ageInputScreen = document.getElementById('age-input-screen');
+            const optionsScreen = document.getElementById('options-screen');
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const nameInput = document.getElementById('name-input');
+            const sendNameBtn = document.getElementById('send-name-btn');
+            const ageInput = document.getElementById('age-input');
+            const sendAgeBtn = document.getElementById('send-age-btn');
+            const answersContainer = document.getElementById('answers-container');
+            const continueBtn = document.getElementById('continue-btn');
+            const skipBtn = document.getElementById('skip-btn');
+            const ootsyAnimation = document.getElementById('ootsy-animation');
+
+            const questions = [
+                {
+                    gif: 'ootsy-welcome.mp4', 
+                    text: 'Hello, what is your name?',
+                    type: 'name',
+                    mandatory: true
+                },
+                {
+                    gif: 'ootsy-welcome1.mp4',
+                    text: 'Hi [name], now enter your age',
+                    type: 'age',
+                    mandatory: true
+                },
+                {
+                    gif: 'ootsy-welcome2.mp4',
+                    text: 'That\'s great! [name],Ever had a PHOBIA ?',
+                    type: 'options',
+                    options: ['YES', 'NO', 'DON\'T KNOW', 'PREFER NOT TO SAY'],
+                    mandatory: false
+                },
+                {
+                    gif: 'ootsy-welcome.mp4',
+                    text: 'Interesting. [name], are you suffering from STRESS?',
+                    type: 'options',
+                    options: ['YES!!', 'NO', 'MAYBE'],
+                    mandatory: false
+                },
+                {
+                    gif: 'ootsy-welcome1.mp4',
+                    text: 'OKAY!! [name], are you an EMOTIONAL MESS?',
+                    type: 'options',
+                    options: ['YEAH!!', 'NOT EVERYTIME', 'MOSTLY YES!!'],
+                    mandatory: false
+                },
+                {
+                    gif: 'ootsy-welcome2.mp4',
+                    text: 'Interesting. [name], Do you OVERTHINK everything?',
+                    type: 'options',
+                    options: ['YES!!', 'NO', 'EVERYTIME!!'],
+                    mandatory: false
+                },
+                {
+                    gif: 'ootsy-welcome.mp4',
+                    text: 'Last One!!. [name], Is ANXIETY taking over mind?',
+                    type: 'options',
+                    options: ['YES A LOT!!', 'NO', 'MAYBE'],
+                    mandatory: false
+                },
+                {
+                    gif: 'ootsy-welcome2.mp4',
+                    text: 'Interesting. [name],Want to feel MENTALLY FREE?',
+                    type: 'options',
+                    options: ['YES!!', 'NO', 'REALLY EXCITED'],
+                    mandatory: false
+                },
+            ];
+
+            let currentQuestionIndex = 0;
+            let userName = '';
+            let userAge = 0;
+
+            const addMessage = (sender, message) => {
+                const wrapper = document.createElement('div');
+                const bubble = document.createElement('div');
+
+                wrapper.classList.add(`${sender}-message-wrapper`);
+                bubble.classList.add('chat-bubble', `${sender}-message`);
+                bubble.textContent = message;
+
+                wrapper.appendChild(bubble);
+                chatHistory.appendChild(wrapper);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            };
+
+            const showInputScreen = (type) => {
+                document.querySelectorAll('.input-screen').forEach(screen => {
+                    screen.style.display = 'none';
+                });
+                
+                if (type === 'name') {
+                    nameInputScreen.style.display = 'block';
+                    nameInput.focus();
+                } else if (type === 'age') {
+                    ageInputScreen.style.display = 'block';
+                    ageInput.focus();
+                } else if (type === 'options') {
+                    optionsScreen.style.display = 'block';
+                } else {
+                    welcomeScreen.style.display = 'block';
+                }
+            };
+
+            const renderNextQuestion = () => {
+                if (currentQuestionIndex < questions.length) {
+                    const question = questions[currentQuestionIndex];
+                    
+                    const videoSource = ootsyAnimation.querySelector('source');
+                    videoSource.src = question.gif;
+                    
+                    ootsyAnimation.load();
+                    ootsyAnimation.play();
+
+                    let personalizedText = question.text.replace('[name]', userName);
+                    addMessage('ootsy', personalizedText);
+
+                    showInputScreen(question.type);
+
+                    if (question.type === 'options') {
+                        answersContainer.innerHTML = '';
+                        question.options.forEach(option => {
+                            const btn = document.createElement('button');
+                            btn.classList.add('answer-btn');
+                            btn.textContent = option;
+                            btn.addEventListener('click', () => {
+                                handleAnswer(option);
+                            });
+                            answersContainer.appendChild(btn);
+                        });
+                    }
+
+                    if (currentQuestionIndex >= 2) {
+                        continueBtn.style.display = 'block';
+                        continueBtn.disabled = false;
+                    } else {
+                        continueBtn.style.display = 'none';
+                        continueBtn.disabled = true;
+                    }
+
+                    if (question.mandatory) {
+                        skipBtn.style.display = 'none';
+                    } else {
+                        skipBtn.style.display = 'block';
+                    }
+
+                } else {
+                    window.location.href = 'home.html';
+                }
+            };
+
+            const handleAnswer = (answer) => {
+                addMessage('user', answer);
+                currentQuestionIndex++;
+                setTimeout(renderNextQuestion, 500);
+            };
+
+            getStartedBtn.addEventListener('click', () => {
+                document.body.classList.add('chat-mode');
+                welcomeScreen.style.display = 'none';
+                
+                document.getElementById('animation-container').style.display = 'block';
+                document.getElementById('chat-history').style.display = 'flex';
+
+                setTimeout(() => {
+                    renderNextQuestion();
+                }, 700);
+            });
+
+            nameInput.addEventListener('input', () => {
+                sendNameBtn.disabled = nameInput.value.trim() === '';
+            });
+
+            sendNameBtn.addEventListener('click', () => {
+                userName = nameInput.value.trim();
+                handleAnswer(userName);
+            });
+
+            ageInput.addEventListener('input', () => {
+                sendAgeBtn.disabled = ageInput.value.trim() === '';
+            });
+
+            sendAgeBtn.addEventListener('click', () => {
+                userAge = ageInput.value.trim();
+                handleAnswer(userAge);
+            });
+
+            skipBtn.addEventListener('click', () => {
+                handleAnswer('Skipped');
+            });
+
+            continueBtn.addEventListener('click', () => {
+                window.location.href = 'home.html';
+            });
+        });
+    </script>
+</body>
+</html>

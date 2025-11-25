@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #f5fafd;
+            color: #333;
+        }
+
+        /* Navbar */
+        header {
+            background: linear-gradient(90deg, #1f8dcf, #40e0d0);
+            color: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            font-family: 'Poppins', sans-serif;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: white;
+            text-align: left;
+            display: flex; /* New: Use flexbox for image-text alignment */
+            align-items: center;
+        }
+        /* New: Styling for the circular image in the title */
+        header h1 img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            position: relative;
+            margin-left: 30px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+            transition: 0.3s;
+        }
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dropdown Styles */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+        }
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            text-decoration: none;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .dropdown-indicator {
+            margin-left: 5px;
+            font-size: 0.7em;
+        }
+                /* Styling for the circular image in the navbar link */
+        nav ul li a img {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-left: 5px;
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f8dcf;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 992px) {
+            .professional-card {
+                width: 45%;
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 20px;
+            }
+            nav ul {
+                flex-direction: column;
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 5px 0;
+            }
+            .dropdown-content {
+                position: static;
+                box-shadow: none;
+                background-color: transparent;
+                min-width: auto;
+            }
+            .dropdown-content a {
+                padding-left: 30px;
+                color: white;
+            }
+            .dropdown-content a:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text, .hero video {
+                max-width: 100%;
+            }
+            .hero-text {
+                margin-bottom: 30px;
+            }
+            .professional-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>
+            <img src="ootsy-welcome.gif" alt="Company Logo">
+            Mindful Holt
+        </h1>
+        <nav>
+            <ul>
+                <li class="dropdown">
+                    <a href="#">Find a Therapist <img src="ootsy-welcome.gif" alt="Therapist Icon"><span class="dropdown-indicator">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">About Us <span class="dropdown-indicator">&#9662;</span></a>
+                    <div class="dropdown-content">
+                        <a href="#motive">Motive</a>
+                        <a href="#help">Help</a>
+                        <a href="#contact">Contact Us</a>
+                        <a href="#support">Customer Support</a>
+                    </div>
+                </li>
+                <li><a href="#articles">Articles</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+<main>
+    <h1>Introduction</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce imperdiet, justo ut imperdiet tincidunt, 
+    erat elit placerat nunc, sit amet cursus mi magna a urna. Curabitur non tellus vel leo sagittis fermentum.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Assumenda et consequatur tempore, alias adipisci necessitatibus cum eveniet possimus temporibus ex iure esse soluta, repellat mollitia, laborum officia quod voluptatibus obcaecati!
+    Debitis corporis dolorum asperiores. A consequuntur eveniet excepturi at ex dolorem obcaecati error nisi sequi. Repellendus, corporis dolore praesentium deserunt pariatur sequi expedita velit incidunt ad, libero totam ipsum alias.</p>
+
+    <h2>Common Issues</h2>
+    <p>Many people face mental health challenges in daily life. Some common issues include:</p>
+    <ul>
+        <li>Anxiety and stress</li>
+        <li>Depression and low mood</li>
+        <li>Phobias and fears</li>
+        <li>Social anxiety and isolation</li>
+    </ul>
+
+    <h2>Steps to Improve Mental Health</h2>
+    <p>Here is a suggested routine for maintaining good mental health:</p>
+    <ol>
+        <li>Practice mindfulness and meditation daily.</li>
+        <li>Maintain a balanced diet and exercise regularly.</li>
+        <li>Stay connected with friends and family.</li>
+        <li>Seek professional help if necessary.</li>
+        <li>Engage in hobbies and creative activities.</li>
+    </ol>
+
+    <h2>Sample Data Table</h2>
+    <p>The following table shows a comparison of stress levels in different age groups:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Age Group</th>
+                <th>Low Stress</th>
+                <th>Moderate Stress</th>
+                <th>High Stress</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>18-25</td>
+                <td>20%</td>
+                <td>50%</td>
+                <td>30%</td>
+            </tr>
+            <tr>
+                <td>26-40</td>
+                <td>25%</td>
+                <td>45%</td>
+                <td>30%</td>
+            </tr>
+            <tr>
+                <td>41-60</td>
+                <td>35%</td>
+                <td>40%</td>
+                <td>25%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Conclusion</h2>
+    <p class="highlight">Maintaining mental health is crucial for overall well-being. Following the steps above can help 
+    reduce stress and improve quality of life.</p>
+
+    <button class="toggle-btn" onclick="alert('Keep learning and stay mindful!')">Click for Tip</button>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+            <footer>
+        <p>&copy; 2025 Mindful Holt. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

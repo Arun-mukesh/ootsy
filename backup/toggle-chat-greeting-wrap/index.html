@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ottsy's Chat</title>
+  <style>
+    :root {
+      --primary-blue: #1b3c5f;
+      --accent-blue: #346888;
+      --light-blue: #D6E8F6;
+      --glass-white: rgba(255, 255, 255, 0.2);
+      --glass-white-border: rgba(255, 255, 255, 0.1);
+    }
+
+    body {
+      background-color: var(--light-blue);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    #chat-container {
+      background: var(--glass-white);
+      backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-white-border);
+      width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      margin: 0px auto;
+    }
+
+    #chat-history, #name-input-screen, #age-input-screen, #options-screen {
+      display: none;
+    }
+
+    body.chat-mode {
+      justify-content: flex-start;
+    }
+
+    body.chat-mode #chat-container {
+      width: 80vw;
+      height: 90vh;
+    }
+
+    body.chat-mode #chat-history {
+      display: flex;
+      flex-grow: 1;
+      overflow-y: auto;
+      padding-top: 50px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .ootsy-message-wrapper, .user-message-wrapper {
+      width: 100%;
+      display: flex;
+    }
+    .user-message-wrapper { justify-content: flex-end; }
+
+    .chat-bubble {
+      border-radius: 15px;
+      padding: 10px 15px;
+      max-width: 70%;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .ootsy-message { background: var(--primary-blue); color: white; }
+    .user-message { background: var(--light-blue); }
+
+    .main-btn, .skip-btn, .answer-btn {
+      background-color: var(--accent-blue);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .answer-btn {
+      background-color: var(--light-blue);
+      color: var(--accent-blue);
+      border: 2px solid var(--accent-blue);
+    }
+    .answer-btn:hover { background: var(--accent-blue); color: white; }
+
+    .text-input-group input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-bottom: 2px solid var(--accent-blue);
+      background: transparent;
+      font-size: 16px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="chat-mode">
+  <main id="chat-container">
+
+    <div id="chat-history"></div>
+
+    <div id="user-input-area">
+      <div id="name-input-screen" class="input-screen">
+        <div class="text-input-group">
+          <input type="text" id="name-input" placeholder="Type your name here">
+          <button id="send-name-btn" class="main-btn" disabled>Send</button>
+        </div>
+      </div>
+
+      <div id="age-input-screen" class="input-screen">
+        <div class="text-input-group">
+          <input type="number" id="age-input" placeholder="Enter your age here">
+          <button id="send-age-btn" class="main-btn" disabled>Send</button>
+        </div>
+      </div>
+
+      <div id="options-screen" class="input-screen">
+        <div id="answers-container"></div>
+        <button id="skip-btn" class="skip-btn" style="display: none;">Skip</button>
+        <button id="continue-btn" class="main-btn" disabled>Continue</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const chatHistory = document.getElementById('chat-history');
+      const nameInputScreen = document.getElementById('name-input-screen');
+      const ageInputScreen = document.getElementById('age-input-screen');
+      const optionsScreen = document.getElementById('options-screen');
+      const nameInput = document.getElementById('name-input');
+      const sendNameBtn = document.getElementById('send-name-btn');
+      const ageInput = document.getElementById('age-input');
+      const sendAgeBtn = document.getElementById('send-age-btn');
+      const answersContainer = document.getElementById('answers-container');
+      const continueBtn = document.getElementById('continue-btn');
+      const skipBtn = document.getElementById('skip-btn');
+
+      const questions = [
+        { text: 'Hello, what is your name?', type: 'name', mandatory: true },
+        { text: 'Hi [name], now enter your age', type: 'age', mandatory: true },
+        { text: 'That\'s great! [name], Ever had a PHOBIA ?', type: 'options', options: ['YES', 'NO'], mandatory: false }
+      ];
+
+      let currentQuestionIndex = 0;
+      let userName = '';
+      let userAge = 0;
+
+      const addMessage = (sender, message) => {
+        const wrapper = document.createElement('div');
+        const bubble = document.createElement('div');
+        wrapper.classList.add(`${sender}-message-wrapper`);
+        bubble.classList.add('chat-bubble', `${sender}-message`);
+        bubble.textContent = message;
+        wrapper.appendChild(bubble);
+        chatHistory.appendChild(wrapper);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+      };
+
+      const showInputScreen = (type) => {
+        [nameInputScreen, ageInputScreen, optionsScreen].forEach(s => s.style.display = 'none');
+        if (type === 'name') nameInputScreen.style.display = 'block';
+        else if (type === 'age') ageInputScreen.style.display = 'block';
+        else if (type === 'options') optionsScreen.style.display = 'block';
+      };
+
+      const renderNextQuestion = () => {
+        if (currentQuestionIndex < questions.length) {
+          const q = questions[currentQuestionIndex];
+          addMessage('ootsy', q.text.replace('[name]', userName));
+          showInputScreen(q.type);
+          if (q.type === 'options') {
+            answersContainer.innerHTML = '';
+            q.options.forEach(opt => {
+              const btn = document.createElement('button');
+              btn.classList.add('answer-btn');
+              btn.textContent = opt;
+              btn.onclick = () => handleAnswer(opt);
+              answersContainer.appendChild(btn);
+            });
+            continueBtn.style.display = 'block';
+            continueBtn.disabled = false;
+          }
+          skipBtn.style.display = q.mandatory ? 'none' : 'block';
+        } else {
+          localStorage.setItem("chatState", JSON.stringify({ index: currentQuestionIndex, name: userName, age: userAge }));
+          window.location.href = 'home.html';
+        }
+      };
+
+      const handleAnswer = (ans) => {
+        addMessage('user', ans);
+        currentQuestionIndex++;
+        setTimeout(renderNextQuestion, 500);
+      };
+
+      // 👇 Auto-start chat immediately on page load
+      document.body.classList.add('chat-mode');
+      document.getElementById('chat-history').style.display = 'flex';
+      setTimeout(renderNextQuestion, 700);
+
+      // input handlers
+      nameInput.oninput = () => sendNameBtn.disabled = nameInput.value.trim() === '';
+      sendNameBtn.onclick = () => { userName = nameInput.value.trim(); handleAnswer(userName); };
+
+      ageInput.oninput = () => sendAgeBtn.disabled = ageInput.value.trim() === '';
+      sendAgeBtn.onclick = () => { userAge = ageInput.value.trim(); handleAnswer(userAge); };
+
+      skipBtn.onclick = () => handleAnswer('Skipped');
+      continueBtn.onclick = () => { window.location.href = 'home.html'; };
+    });
+  </script>
+</body>
+</html>

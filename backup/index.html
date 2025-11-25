@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article Page</title>
+<style>
+    /* Colors */
+    :root {
+        --light-bg: #eaf9fc;
+        --dark-color: #1f8dcf;
+        --text-color: #333;
+        --header-color: #1f8dcf;
+        --table-border: #1f8dcf;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background-color: var(--light-bg);
+        color: var(--text-color);
+        line-height: 1.6;
+    }
+
+    header {
+        background-color: var(--dark-color);
+        color: white;
+        padding: 20px 40px;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    main {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1, h2, h3 {
+        color: var(--header-color);
+        margin-bottom: 15px;
+    }
+
+    p {
+        margin-bottom: 15px;
+    }
+
+    ol, ul {
+        margin-left: 20px;
+        margin-bottom: 15px;
+    }
+
+    ul li::marker {
+        color: var(--dark-color);
+    }
+
+    ol li {
+        margin-bottom: 8px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    table, th, td {
+        border: 1px solid var(--table-border);
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: var(--dark-color);
+        color: white;
+    }
+
+    /* Button example for JS interaction */
+    .toggle-btn {
+        display: inline-block;
+        background-color: var(--dark-color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 15px 0;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .highlight {
+        background-color: #d0eefc;
+        padding: 5px;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<header>Understanding Mental Health</header>
+
+<main>
+    <h1>Introduction</h1>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce imperdiet, justo ut imperdiet tincidunt, 
+    erat elit placerat nunc, sit amet cursus mi magna a urna. Curabitur non tellus vel leo sagittis fermentum.
+    Lorem, ipsum dolor sit amet consectetur adipisicing elit. Assumenda et consequatur tempore, alias adipisci necessitatibus cum eveniet possimus temporibus ex iure esse soluta, repellat mollitia, laborum officia quod voluptatibus obcaecati!
+    Debitis corporis dolorum asperiores. A consequuntur eveniet excepturi at ex dolorem obcaecati error nisi sequi. Repellendus, corporis dolore praesentium deserunt pariatur sequi expedita velit incidunt ad, libero totam ipsum alias.</p>
+
+    <h2>Common Issues</h2>
+    <p>Many people face mental health challenges in daily life. Some common issues include:</p>
+    <ul>
+        <li>Anxiety and stress</li>
+        <li>Depression and low mood</li>
+        <li>Phobias and fears</li>
+        <li>Social anxiety and isolation</li>
+    </ul>
+
+    <h2>Steps to Improve Mental Health</h2>
+    <p>Here is a suggested routine for maintaining good mental health:</p>
+    <ol>
+        <li>Practice mindfulness and meditation daily.</li>
+        <li>Maintain a balanced diet and exercise regularly.</li>
+        <li>Stay connected with friends and family.</li>
+        <li>Seek professional help if necessary.</li>
+        <li>Engage in hobbies and creative activities.</li>
+    </ol>
+
+    <h2>Sample Data Table</h2>
+    <p>The following table shows a comparison of stress levels in different age groups:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Age Group</th>
+                <th>Low Stress</th>
+                <th>Moderate Stress</th>
+                <th>High Stress</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>18-25</td>
+                <td>20%</td>
+                <td>50%</td>
+                <td>30%</td>
+            </tr>
+            <tr>
+                <td>26-40</td>
+                <td>25%</td>
+                <td>45%</td>
+                <td>30%</td>
+            </tr>
+            <tr>
+                <td>41-60</td>
+                <td>35%</td>
+                <td>40%</td>
+                <td>25%</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Conclusion</h2>
+    <p class="highlight">Maintaining mental health is crucial for overall well-being. Following the steps above can help 
+    reduce stress and improve quality of life.</p>
+
+    <button class="toggle-btn" onclick="alert('Keep learning and stay mindful!')">Click for Tip</button>
+</main>
+
+</body>
+</html>
